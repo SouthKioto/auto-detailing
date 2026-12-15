@@ -1,45 +1,5 @@
-import type { ReactNode } from "react";
-
-import fotelIco from "../img/icons/fotel.svg";
-import skoraIco from "../img/icons/skora.svg";
-import fotel2Ico from "../img/icons/fotel2.svg";
-import autoIco from "../img/icons/auto.svg";
-import szlifierkaIco from "../img/icons/szlifierka.svg";
-import woskiIco from "../img/icons/woski.svg";
-import powlokiIco from "../img/icons/powloki.svg";
-import lampaIco from "../img/icons/lampa.svg";
-import odkurzaczIco from "../img/icons/odkurzacz.svg";
-
-type CarSize = "small" | "medium" | "large";
-type PricePerCar = Partial<Record<CarSize, number>>;
-
-interface PricingItem {
-  icon: string;
-  title: string;
-  price: number | PricePerCar;
-}
-
-const CAR_LABELS: Record<CarSize, string> = {
-  small: "Małe",
-  medium: "Średnie",
-  large: "Duże",
-};
-
-const pricingArr: PricingItem[] = [
-  { icon: fotelIco, title: "Detailing wnętrza", price: 350 },
-  { icon: skoraIco, title: "Czyszczenie oraz impregnacja skór", price: 200 },
-  { icon: fotel2Ico, title: "Pranie tapicerki materiałowej", price: 150 },
-  { icon: autoIco, title: "Detailing zewnętrzny", price: 400 },
-  {
-    icon: szlifierkaIco,
-    title: "Korekta lakieru",
-    price: { small: 700, medium: 900, large: 1100 },
-  },
-  { icon: woskiIco, title: "Woski", price: 250 },
-  { icon: powlokiIco, title: "Powłoki ceramiczne", price: 700 },
-  { icon: lampaIco, title: "Polerowanie lamp", price: 150 },
-  { icon: odkurzaczIco, title: "Odkurzanie wnętrza", price: 120 },
-];
+import { CAR_LABELS, pricingArr } from "@/interfaces/pricingItem";
+import type { CarSize, PricePerCar } from "@/interfaces/pricingItem";
 
 const SIZES = Object.keys(CAR_LABELS) as CarSize[];
 
